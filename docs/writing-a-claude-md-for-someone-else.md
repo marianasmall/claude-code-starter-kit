@@ -10,9 +10,9 @@ The short version: keep the file thin, put everything else where it loads only w
 
 The main file loads in every session, so every line costs attention whether it's needed or not. And the longer the file gets, the less reliably Claude follows any single line in it.
 
-Anthropic's test for each line ([Best practices](https://code.claude.com/docs/en/best-practices)): **"Would removing this cause Claude to make mistakes?"** If not, cut it or move it.
+A good test for each line: **"Would removing this cause Claude to make mistakes?"** If not, cut it or move it.
 
-- Aim for roughly 100 to 150 lines (Anthropic's own guidance: under 200). Set a budget and write it at the top of the file.
+- Aim for roughly 100 to 150 lines (Anthropic's own guidance, in the [memory docs](https://code.claude.com/docs/en/memory): under 200). Set a budget and write it at the top of the file.
 - Mark at most one or two lines `IMPORTANT`, and only for rules you've actually seen missed. When everything is emphasized, nothing stands out.
 
 ## 2. Four layers, each loading at a different time
@@ -22,7 +22,7 @@ Anthropic's test for each line ([Best practices](https://code.claude.com/docs/en
 | **Main file** (`CLAUDE.md`) | Every session | Who they are, how they like to work, the "ask before" rules, the tool list, the constitution |
 | **Skills** | When the task matches | Step-by-step procedures: how to write a post, how to check an invoice |
 | **Reference file** | When Claude looks something up | IDs, paths, account names, links |
-| **Notes / memory** | The first 200 lines of the memory index (`MEMORY.md`) every session; detail files when relevant | The story behind each rule, past corrections |
+| **Notes / memory** | The first 200 lines or 25KB of the memory index (`MEMORY.md`), whichever comes first, every session; detail files when relevant | The story behind each rule, past corrections |
 
 Think of a brand book. The main file is the one-page essence; skills are the chapters; the reference file is the asset library. Only the essence page gets read every time. (More on layers in the [layering primer](claude-md-layering-and-context-primer.md) and the [context-budget primer](context-budget-primer.md).)
 
