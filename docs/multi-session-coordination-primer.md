@@ -60,7 +60,7 @@ Claude Code natively gives you three things. Don't rebuild them; aim them:
 
 - **Startup loading:** `CLAUDE.md` and memory files load automatically. Your job is keeping what's in them current and small.
 - **Mid-session change notices:** if a file the session has touched gets modified externally, the session is shown the diff. This is why shared files beat side channels — edits to them are *pushed* to whoever's active. Your job is making the shared files the place where news happens.
-- **Subagent messaging:** agents one session spawns report back to it. This does *not* cross to sibling sessions — siblings coordinate only through the cabinet.
+- **Session messaging:** agents one session spawns report back to it, and (since Claude Code 2.1.224) sibling sessions can message each other too: Claude finds your other sessions with `ListAgents` and sends with `SendMessage`. Use it for short news ("tests are green, your turn"). The cabinet stays the place for anything large, and for anything a future session will need to read, because a message reaches only the sessions running now. To stop inbound messages, set `crossSessionInbound` to `refuse`.
 
 ## Failure modes we hit so you don't have to
 
