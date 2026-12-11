@@ -16,7 +16,7 @@ A starter setup for Claude Code, ready to install, so you don't have to spend mo
 
 > Built and depersonalized from a real working setup so anyone can start with what took months to figure out.
 >
-> 🍳 **Don't code? Start with the [Automation Recipes](docs/automation-recipes/README.md)**: seventeen follow-along guides (morning brief, subscription audit, paperwork decoder…) that work with plain Claude Code, no installation required.
+> 🍳 **Don't code? Start with the [Automation Recipes](docs/automation-recipes/README.md)**: eighteen follow-along guides (morning brief, subscription audit, paperwork decoder…) that work with plain Claude Code, no installation required.
 
 ## Quick start
 
@@ -158,7 +158,7 @@ The repo's other files are alphabetical, which doesn't help you know where to st
    - [`docs/calendar-handoff-primer.md`](docs/calendar-handoff-primer.md): have Claude put the things only you can do on your calendar, with the links and a paste-back block, instead of leaving them in chat
    - [`docs/multiple-seats-terminal-profiles-primer.md`](docs/multiple-seats-terminal-profiles-primer.md): personal + work Claude accounts on one Mac: a coloured Terminal profile per seat, `CLAUDE_CONFIG_DIR`, and the traps (quote marks, sorting, the trust prompt)
    - [`docs/choosing-plugins-and-connectors-primer.md`](docs/choosing-plugins-and-connectors-primer.md): which plugins, connectors and skills earn a place: a five-goal test, red flags, the claude.ai sync trap, a monthly check, and a starter set
-6. **[docs/automation-recipes/](docs/automation-recipes/README.md)**: seventeen follow-along recipes for everyday automations (morning brief, budget planner, meeting prep, news digest…). Where the primers explain features, these assemble them into daily habits. A good first stop if you'd rather build something useful than read about architecture.
+6. **[docs/automation-recipes/](docs/automation-recipes/README.md)**: eighteen follow-along recipes for everyday automations (morning brief, budget planner, meeting prep, news digest…). Where the primers explain features, these assemble them into daily habits. A good first stop if you'd rather build something useful than read about architecture.
 7. **[CLAUDE.md.template](CLAUDE.md.template)** + **[settings.json.template](settings.json.template)**: open these when customizing your own setup.
 
 ---
@@ -438,7 +438,7 @@ claude-code-starter-kit/
     ├── calendar-handoff-primer.md            # Your to-dos onto your calendar
     ├── choosing-plugins-and-connectors-primer.md  # Which add-ons earn a place
     ├── worktrees-primer.md       # Parallel work via worktrees
-    └── automation-recipes/       # 17 follow-along recipes
+    └── automation-recipes/       # 18 follow-along recipes
 ```
 
 ---

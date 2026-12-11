@@ -25,6 +25,7 @@ Each recipe is one card: what it does, what you need, the steps, and the prompt 
 | 15 | [Inbox unsubscribe sweep](15-inbox-unsubscribe-sweep.md) | The newsletters you never read, ranked — you click unsubscribe |
 | 16 | [Meal planner](16-meal-planner.md) | Seven dinners plus one grocery list, organized by store section |
 | 17 | [Receipts into your money tracker](17-receipts-to-tracker.md) | Monthly receipts filed into your tracker, flagged tax-ready |
+| 18 | [Stop the junk mail](18-stop-the-junk-mail.md) | Coupon mailers, catalogs, and credit card offers stopped at your address in one sitting |
 
 **Where to start:** recipe 1 if you want the flagship experience (it also sets up the
 connections many others reuse), recipe 10 or 16 for a win in five minutes with nothing

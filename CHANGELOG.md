@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **New recipe: [Stop the junk mail](docs/automation-recipes/18-stop-the-junk-mail.md).** Claude works through the three US opt-outs that cover most unwanted postal mail (the Save coupon mailer, DMAchoice, OptOutPrescreen) in your browser, hands you the CAPTCHA, password and SSN steps, checks each confirmation, and sets a six-week reminder to confirm the mail stopped.
+
 ## 0.2.5 — 2026-10-24
 
 **Security fix. Update now:** `claude plugin update kit@claude-code-starter-kit` in a terminal, restart Claude Code, then `/kit:verify`.
