@@ -1,6 +1,6 @@
 # Stop the junk mail
 
-The paper version of the inbox sweep. Claude walks you through the three opt-outs that cover most unwanted postal mail in the US: the weekly coupon mailer, catalogs and ad mail from national marketers, and "pre-approved" credit card offers. Claude fills in the forms; you do the few steps that have to be a human. About 20 minutes, once.
+Claude walks you through the three opt-outs that cover most unwanted postal mail in the US: the weekly coupon mailer, catalogs and ad mail from national marketers, and "pre-approved" credit card offers. Then a two-minute add-on for marketing email. Claude fills in the forms; you do the few steps that have to be a human. About 20 minutes, once.
 
 ## What you get
 
@@ -39,6 +39,8 @@ through these three opt-outs, one at a time:
    in with me and check the Manage My Mail page.
 3. OptOutPrescreen (optoutprescreen.com), the 5-year electronic
    opt-out.
+4. DMAchoice's free Email Preference Service, for each of my
+   personal email addresses: [addresses]
 
 My address: [street, unit, city, state, ZIP]
 Email to use on forms: [address]
@@ -59,6 +61,20 @@ mail stopped.
 
 5. **The reminder.** Mailers are printed weeks ahead, so expect up to about six weeks of stragglers. The calendar check is where you find out whether each opt-out held.
 
+## Email too
+
+Email junk comes in three kinds, and only one has an opt-out list like the paper ones.
+
+| Kind | Is there an opt-out list? | What works |
+|---|---|---|
+| Marketing email from companies you've never dealt with | Yes: DMAchoice's free **Email Preference Service** (dmachoice.org → email opt-out) | Register each personal address |
+| Newsletters and stores you signed up for | No | Unsubscribe sender by sender: [recipe 15](15-inbox-unsubscribe-sweep.md) |
+| Real spam and scams | No. The FTC has said since 2004 that there is no national "do not email" registry, and sites claiming to be one are themselves scams. | Mark it as spam in your mail app; don't reply or click links in it |
+
+**Registering takes two minutes per address.** Claude can fill in the form. A verification code goes to that inbox and has to be entered within 60 minutes; if Claude is connected to that inbox, it can fetch the code for you. A second address may trigger a picture CAPTCHA, which is yours to click. When we did this in December 2026, the sign-up form said registration lasts ten years (an older FAQ page on the same site says six), and the confirmation page said email typically starts to drop off about two months after you register.
+
+Limits: it only reaches marketers who use the list, and it doesn't cover work email. Each person registers their own address; the site says third-party requests can't be processed.
+
 ## Make it stick
 
 - **Once is mostly enough.** The opt-outs last for years, so this isn't a weekly habit. The one moment to re-run it is **when you move**: these lists match on address, so a new address starts fresh. Ask Claude to "redo my junk mail opt-outs for my new address."
@@ -71,4 +87,4 @@ mail stopped.
 - **Catalogs from stores you've bought from.** DMAchoice doesn't cover these. Photograph the back cover (the part with your mailing label and the customer number) and ask Claude to find that company's catalog opt-out page or customer service email. Claude drafts the request; you send it.
 - **"Resident" flyers and one-off mailers.** Apps such as PaperKarma work from a photo of the mailer, one sender at a time. Useful for the stragglers after the big three are done.
 - **Credit card offers, permanently.** The permanent option on OptOutPrescreen means printing, signing, and mailing a form. Ask Claude to prefill it and tell you where to send it.
-- **Pair it with the inbox sweep.** [Recipe 15](15-inbox-unsubscribe-sweep.md) does the same job for email, and the two fit in one sitting.
+- **Pair it with the inbox sweep.** The email opt-out above handles strangers; [recipe 15](15-inbox-unsubscribe-sweep.md) handles the newsletters you signed up for. The two fit in one sitting.
