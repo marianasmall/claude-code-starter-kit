@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Fixed: hooks ignored `CLAUDE_CONFIG_DIR`.** If you run Claude Code with a second profile, the kit's logs, state and context files now stay in that profile's folder instead of `~/.claude`. Nothing changes if you don't set the variable. `/kit:verify` has two new checks for it.
 - **New recipe: [Stop the junk mail](docs/automation-recipes/18-stop-the-junk-mail.md).** Claude works through the three US opt-outs that cover most unwanted postal mail (the Save coupon mailer, DMAchoice, OptOutPrescreen) in your browser, hands you the CAPTCHA, password and SSN steps, checks each confirmation, and sets a six-week reminder to confirm the mail stopped.
 
 ## 0.2.5 — 2026-10-24

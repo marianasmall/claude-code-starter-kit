@@ -158,7 +158,7 @@ if [ -z "$ERROR_SIG" ]; then
 fi
 
 # Update per-session state
-STATE_DIR="$HOME/.claude/hooks/state"
+STATE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/state"
 STATE_FILE="$STATE_DIR/retry-${SESSION_ID}.json"
 mkdir -p "$STATE_DIR" 2>/dev/null
 

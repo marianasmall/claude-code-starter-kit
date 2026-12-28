@@ -24,6 +24,9 @@ warn() { WARN=$((WARN+1)); printf 'WARN  %s\n' "$1"; }
 # ── Sandbox: throwaway HOME + no-op osascript/curl, removed on any exit ─────
 # Staged under the real ~/.claude (not /tmp) because backup-before-edit
 # deliberately skips temp paths and would false-fail on a /tmp fixture.
+# Hooks follow CLAUDE_CONFIG_DIR when it is set, so clear it here: otherwise a
+# drill run from a second profile would write into that profile's real files.
+unset CLAUDE_CONFIG_DIR
 SANDBOX_PARENT="$HOME/.claude"
 case "$HOME" in
     /tmp/*|/private/tmp/*) SANDBOX_PARENT="$HOME" ;;  # containers/CI: best effort
@@ -207,6 +210,24 @@ else
     else
         fail "backup-before-edit — no backup copy appeared for an edit payload"
     fi
+fi
+
+# Hooks must write to CLAUDE_CONFIG_DIR when it is set, never to ~/.claude.
+# Regression test: a kit installed on a second profile logged into the first one.
+mkdir -p "$TMPD/profile2" "$TMPD/home2/.claude"
+echo '{"session_id":"cfgdir","transcript_path":"/x.jsonl","reason":"exit"}' \
+    | HOME="$TMPD/home2" CLAUDE_CONFIG_DIR="$TMPD/profile2" PATH="$TMPD/bin:$PATH" bash "$HOOKS/session-end.sh" >/dev/null 2>&1
+echo '{}' | HOME="$TMPD/home2" CLAUDE_CONFIG_DIR="$TMPD/profile2" PATH="$TMPD/bin:$PATH" bash "$HOOKS/pre-compact.sh" >/dev/null 2>&1
+if grep -q cfgdir "$TMPD/profile2/session-log.md" 2>/dev/null && [ -f "$TMPD/profile2/compaction-log.md" ] \
+    && [ -z "$(ls -A "$TMPD/home2/.claude")" ]; then
+    pass "config dir — hooks write to CLAUDE_CONFIG_DIR and leave ~/.claude alone"
+else
+    fail "config dir — a hook ignored CLAUDE_CONFIG_DIR and wrote to (or missed) the wrong folder"
+fi
+if grep -n 'HOME/\.claude' "$HOOKS"/*.sh "$HOOKS"/../_optional/*.sh 2>/dev/null | grep -v 'CLAUDE_CONFIG_DIR:-' | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' | grep -q .; then
+    fail "config dir — a hook still has a fixed \$HOME/.claude path"
+else
+    pass "config dir — no hook has a fixed \$HOME/.claude path"
 fi
 
 # ── Tier 4: liveness — every remaining wired hook, inside the sandbox ───────

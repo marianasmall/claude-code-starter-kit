@@ -19,7 +19,7 @@ if [ -z "$TOOL_NAME" ] || [ -z "$SESSION_ID" ]; then
     exit 0
 fi
 
-STATE_DIR="$HOME/.claude/hooks/state"
+STATE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/state"
 STATE_FILE="$STATE_DIR/persistence-${SESSION_ID}.txt"
 mkdir -p "$STATE_DIR" 2>/dev/null
 

@@ -34,7 +34,8 @@ if [ -z "$SESSION_ID" ]; then
     exit 0
 fi
 
-STATE_DIR="$HOME/.claude/hooks/state"
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+STATE_DIR="$CONFIG_DIR/hooks/state"
 TS_FILE="$STATE_DIR/idle-${SESSION_ID}.ts"
 mkdir -p "$STATE_DIR" 2>/dev/null
 
@@ -69,7 +70,7 @@ fi
 MINUTES=$((GAP / 60))
 SUMMARY="WELCOME-BACK SUMMARY (${MINUTES}min idle since last prompt). Re-orient before responding:"
 
-CONTEXT_FILE="$HOME/.claude/active-context.md"
+CONTEXT_FILE="$CONFIG_DIR/active-context.md"
 if [ -f "$CONTEXT_FILE" ] && [ -s "$CONTEXT_FILE" ]; then
     SUMMARY="${SUMMARY}
 
@@ -77,7 +78,7 @@ CURRENT STATE (from active-context.md):
 $(head -25 "$CONTEXT_FILE")"
 fi
 
-DEBT_FILE="$HOME/.claude/debt.md"
+DEBT_FILE="$CONFIG_DIR/debt.md"
 if [ -f "$DEBT_FILE" ]; then
     OPEN_DEBT=$(grep "^- \[ \]" "$DEBT_FILE" 2>/dev/null | head -5)
     if [ -n "$OPEN_DEBT" ]; then

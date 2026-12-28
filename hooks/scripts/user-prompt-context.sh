@@ -21,8 +21,10 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-CONTEXT_FILE="$HOME/.claude/active-context.md"
-RELAY_FILE="$HOME/.claude/relay-inbox.md"
+# Honor CLAUDE_CONFIG_DIR so a second Claude profile reads its own files.
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+CONTEXT_FILE="$CONFIG_DIR/active-context.md"
+RELAY_FILE="$CONFIG_DIR/relay-inbox.md"
 
 # --- Auto session naming (first prompt only) ---
 SESSION_TITLE=""
@@ -116,7 +118,7 @@ ${PROJECT_STATE}"
 fi
 
 # --- Debt register count (operational debt flagged mid-session) ---
-DEBT_FILE="$HOME/.claude/debt.md"
+DEBT_FILE="$CONFIG_DIR/debt.md"
 if [ -f "$DEBT_FILE" ]; then
   DEBT_COUNT=$(grep -c "^- \[ \]" "$DEBT_FILE" 2>/dev/null || echo 0)
   if [ "$DEBT_COUNT" -gt 0 ]; then

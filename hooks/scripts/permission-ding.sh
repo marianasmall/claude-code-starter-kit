@@ -31,7 +31,7 @@ case "$TOOL_NAME" in
 esac
 
 # Log the permission request
-LOG_FILE="$HOME/.claude/permission-log.md"
+LOG_FILE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/permission-log.md"
 echo "- $(date '+%Y-%m-%d %H:%M') | $TOOL_DESC" >> "$LOG_FILE"
 
 # Mac notification with tool context.

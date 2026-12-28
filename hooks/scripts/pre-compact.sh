@@ -4,7 +4,7 @@
 # Also sends a notification so the user knows the conversation is getting long.
 
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-LOG_FILE="$HOME/.claude/compaction-log.md"
+LOG_FILE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/compaction-log.md"
 
 # Create log file if it doesn't exist
 if [ ! -f "$LOG_FILE" ]; then

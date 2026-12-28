@@ -8,7 +8,8 @@ SESSION_ID=$(echo "$INPUT" | jq -r '.session_id // "unknown"')
 TRANSCRIPT=$(echo "$INPUT" | jq -r '.transcript_path // "unknown"')
 REASON=$(echo "$INPUT" | jq -r '.reason // "unknown"')
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-LOG_FILE="$HOME/.claude/session-log.md"
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+LOG_FILE="$CONFIG_DIR/session-log.md"
 
 # Create log file with headers if it doesn't exist
 if [ ! -f "$LOG_FILE" ]; then
@@ -26,8 +27,8 @@ echo "| $TIMESTAMP | $SESSION_ID | $REASON | $TRANSCRIPT |" >> "$LOG_FILE"
 # user-defined map at ~/.claude/project-map.json. Example:
 #   { "client-acme": "Acme", "side-project": "SideProj" }
 # Falls back to "general" if no project-map.json exists or no match.
-INDEX_FILE="$HOME/.claude/session-index.json"
-PROJECT_MAP="$HOME/.claude/project-map.json"
+INDEX_FILE="$CONFIG_DIR/session-index.json"
+PROJECT_MAP="$CONFIG_DIR/project-map.json"
 if [ -f "$INDEX_FILE" ] && command -v python3 &>/dev/null; then
   PROJECT="general"
 
