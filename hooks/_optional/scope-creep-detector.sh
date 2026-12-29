@@ -35,7 +35,7 @@ if [ -z "$SESSION_ID" ] || [ -z "$PROMPT" ]; then
     exit 0
 fi
 
-STATE_DIR="$HOME/.claude/hooks/state"
+STATE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/state"
 ORIG_FILE="$STATE_DIR/scope-${SESSION_ID}.original.txt"
 COUNT_FILE="$STATE_DIR/scope-${SESSION_ID}.count.txt"
 mkdir -p "$STATE_DIR" 2>/dev/null
