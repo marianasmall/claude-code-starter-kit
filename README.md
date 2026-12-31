@@ -148,6 +148,7 @@ The repo's other files are alphabetical, which doesn't help you know where to st
 5. **The native CC primers** (read on demand when relevant):
    - [`docs/claude-md-layering-and-context-primer.md`](docs/claude-md-layering-and-context-primer.md): layered CLAUDE.md files, the step-count test, skills as folders, `/goal`, subagents vs hooks, keeping sessions focused (from JJ at Tenex's Oct 2026 workshop; start here if you read only one)
    - [`docs/context-budget-primer.md`](docs/context-budget-primer.md): what loads when and what it costs, `/context` and compaction habits, the hook test, skill loading levels and evals, the read-only investigator. Pairs with [`examples/layered-repo/`](examples/layered-repo/) and the [section library](docs/claude-md-section-library.md)
+   - [`docs/writing-a-claude-md-for-someone-else.md`](docs/writing-a-claude-md-for-someone-else.md): setting Claude Code up for a colleague or client: the thin file, the trigger test, naming skills as instructions, "a rule is a request, a hook is a lock", the learning loop, and a headings-only skeleton
    - [`docs/output-styles-primer.md`](docs/output-styles-primer.md): Default / Proactive / Concise / Explanatory / Learning
    - [`docs/plan-mode-primer.md`](docs/plan-mode-primer.md): when to plan vs just go
    - [`docs/worktrees-primer.md`](docs/worktrees-primer.md): parallel work on the same repo
@@ -388,6 +389,7 @@ Want to understand how Claude Code actually works under the hood? The official d
 - [`docs/claude-md-layering-and-context-primer.md`](docs/claude-md-layering-and-context-primer.md): layered CLAUDE.md files and focused sessions
 - [`docs/context-budget-primer.md`](docs/context-budget-primer.md): what loads when, `/context` habits, the hook test, skill loading
 - [`docs/claude-md-section-library.md`](docs/claude-md-section-library.md): optional CLAUDE.md sections and which layer each belongs in
+- [`docs/writing-a-claude-md-for-someone-else.md`](docs/writing-a-claude-md-for-someone-else.md): the method for writing someone else's CLAUDE.md
 - The full reading list, including the integration primers, is under [Reading order](#reading-order)
 
 ---
@@ -426,6 +428,7 @@ claude-code-starter-kit/
     ├── assets/                   # Images used in this README
     ├── context-budget-primer.md  # What loads when, /context habits, hooks test, skill loading
     ├── claude-md-section-library.md  # Optional CLAUDE.md sections + which layer each belongs in
+    ├── writing-a-claude-md-for-someone-else.md  # Method + skeleton for another person's CLAUDE.md
     ├── never-lose-a-project.md   # Project package, continuity loop, naming, templates
     ├── project-conventions.md    # Pointer to never-lose-a-project.md
     ├── output-styles-primer.md   # Native CC feature: output styles
